@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>HEY JARVIS — Personal Assistant</title>
+<style>
+:root{color-scheme:dark;--cyan:#54e5ff;--panel:#101f33;--muted:#a8bbd0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 10%,#12395a,#07111f 55%);color:#eef8ff;font-family:system-ui,Arial,sans-serif;min-height:100vh}
+main{max-width:760px;margin:auto;padding:24px 16px 48px}.top{text-align:center;margin:12px 0 26px}.eyebrow{color:var(--cyan);letter-spacing:4px;font-size:12px}.top h1{font-size:34px;margin:8px 0}.top p{color:var(--muted);margin:0}
+.core{margin:22px auto 18px;width:190px;height:190px;border:2px solid #3bd7ff;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 24px #16bde866,inset 0 0 30px #16bde833;background:radial-gradient(circle,#173c59,#091827 70%)}
+.mic{border:0;background:transparent;color:var(--cyan);font-size:58px;cursor:pointer}.hint{text-align:center;color:var(--muted);font-size:14px}
+.status{text-align:center;color:var(--cyan);min-height:24px;margin:8px}
+.panel{background:#0e1d30dd;border:1px solid #24435d;border-radius:18px;padding:16px;margin:14px 0}
+.panel h2{font-size:17px;margin:0 0 10px}.chat{height:190px;overflow:auto;color:#d7e8f6;font-size:14px}.msg{padding:8px 10px;border-radius:12px;margin:7px 0;background:#172b42}.user{border:1px solid #28617a}.assistant{border:1px solid #24435d}
+.row{display:flex;gap:8px}.row input{min-width:0;flex:1;background:#081523;color:white;border:1px solid #31516d;border-radius:10px;padding:12px;font-size:15px}.row button,.tile{background:#123b55;border:1px solid #2c7894;color:#eafaff;border-radius:10px;padding:11px 14px;cursor:pointer}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{text-align:left;min-height:70px}.tile b{display:block;margin-bottom:4px}.small{font-size:12px;color:var(--muted)}footer{text-align:center;color:#8199b2;font-size:12px;margin-top:25px}
+@media(max-width:420px){.top h1{font-size:29px}.core{width:165px;height:165px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="eyebrow">YOUR PERSONAL ASSISTANT</div><h1>HEY JARVIS</h1><p>जी सर! मैं आपकी क्या मदद कर सकता हूँ?</p></header>
+<div class="core"><button class="mic" id="mic" aria-label="Start voice recognition">🎙</button></div>
+<div class="hint">माइक दबाएँ या नीचे लिखकर बात करें</div><div class="status" id="status">तैयार हूँ, सर।</div>
+<section class="panel"><h2>JARVIS चैट</h2><div class="chat" id="chat"><div class="msg assistant">नमस्ते सर! मैं JARVIS हूँ। माइक दबाकर बोलिए।</div></div><div class="row"><input id="text" placeholder="यहाँ अपना संदेश लिखें…"><button id="send">भेजें</button></div></section>
+<section class="panel"><h2>त्वरित कमांड</h2><div class="tiles">
+<button class="tile" data-cmd="समय बताओ"><b>🕒 समय</b><span class="small">अभी का समय बताना</span></button>
+<button class="tile" data-cmd="आज की तारीख बताओ"><b>📅 तारीख</b><span class="small">आज की तारीख</span></button>
+<button class="tile" data-cmd="कॉल खोलो"><b>📞 कॉल</b><span class="small">फोन ऐप खोलना</span></button>
+<button class="tile" data-cmd="व्हाट्सऐप खोलो"><b>💬 WhatsApp</b><span class="small">WhatsApp खोलना</span></button>
+</div></section>
+<section class="panel"><h2>आगे जोड़े जाने वाले मॉड्यूल</h2><div class="small">AC ग्राहक रजिस्टर • सर्विस रिमाइंडर • बिलिंग • X01_AZAD कंटेंट • Meesho प्रोडक्ट रिसर्च</div></section>
+<footer>यह शुरुआती वेबसाइट डेमो है। पूर्ण AI, ग्राहक डेटा सेविंग और लॉक-स्क्रीन wake word के लिए अलग सुरक्षित बैकएंड/Android ऐप चाहिए।</footer>
+</main>
+<script>
+const chat=document.getElementById('chat'),statusEl=document.getElementById('status');
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function speak(t){if('speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';speechSynthesis.speak(u)}}
+function respond(q){
+ add(q,'user');let a='जी सर। यह शुरुआती डेमो है। ऑनलाइन AI जवाब जोड़ने के लिए सुरक्षित AI सेवा और सर्वर कनेक्शन सेट करना होगा।';
+ const s=q.toLowerCase();
+ if(s.includes('समय'))a='अभी समय है '+new Date().toLocaleTimeString('hi-IN',{hour:'2-digit',minute:'2-digit'});
+ else if(s.includes('तारीख'))a='आज '+new Date().toLocaleDateString('hi-IN',{dateStyle:'full'});
+ else if(s.includes('व्हाट्स')||s.includes('whatsapp')){a='WhatsApp खोलने की कोशिश कर रहा हूँ।';setTimeout(()=>location.href='https://wa.me/',300)}
+ else if(s.includes('कॉल')||s.includes('फोन')){a='फोन ऐप खोलने के लिए नंबर डायलर लिंक इस्तेमाल कर सकते हैं।';setTimeout(()=>location.href='tel:',300)}
+ add(a,'assistant');statusEl.textContent='जी सर, जवाब तैयार है।';speak(a)
+}
+document.getElementById('send').onclick=()=>{const i=document.getElementById('text');if(i.value.trim()){respond(i.value.trim());i.value=''}};
+document.getElementById('text').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('send').click()});
+document.querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>respond(b.dataset.cmd));
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+document.getElementById('mic').onclick=()=>{
+ if(!SR){statusEl.textContent='इस ब्राउज़र में वॉइस पहचान उपलब्ध नहीं है। Chrome में खोलकर HTTPS पर आज़माएँ।';return}
+ const r=new SR();r.lang='hi-IN';r.interimResults=false;r.onstart=()=>statusEl.textContent='सुन रहा हूँ, सर…';r.onerror=()=>statusEl.textContent='माइक अनुमति दें या दोबारा कोशिश करें।';r.onresult=e=>respond(e.results[0][0].transcript);r.onend=()=>{if(statusEl.textContent==='सुन रहा हूँ, सर…')statusEl.textContent='तैयार हूँ, सर।'};r.start()
+};
+</script></body></html>
